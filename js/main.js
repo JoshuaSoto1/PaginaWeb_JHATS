@@ -1,571 +1,638 @@
 // ============================================================
-// DATOS — Aquí editás nombres y rutas de imágenes manualmente
+// DATOS — Aquí editás la colección (nombres, precios y fotos)
 // ============================================================
 const WHATSAPP = '50664738037';
 
-const marcas = {
-  'Barbas': {
-    modelos: [
-      { id: 'B1', nombre: 'EL BARBAS HATS X CT - CHROME I (LAST EDITION) ', precio: '₡25.000', agotado: true, foto: 'assets/images/gorras/B1D.webp', fotos: ['assets/images/gorras/B1D.webp','assets/images/gorras/B3IZ.webp','assets/images/gorras/B2L.webp'] },
-      { id: 'B2', nombre: 'BARBAS PREMIUM 2.0 — DARK NEBULA', precio: '₡25.000',agotado: true, foto: 'assets/images/gorras/B2FPPPP.webp', fotos: ['assets/images/gorras/B2FPPPP.webp','assets/images/gorras/B2LI.webp','assets/images/gorras/B2LD.webp'] },
-      { id: 'B3', nombre: 'BARBAS HATS - HEARTBREAK WILITO', precio: '₡25.000', agotado: true, foto: 'assets/images/gorras/B3FFF.webp', fotos: ['assets/images/gorras/B3FFF.webp','assets/images/gorras/B3L.webp','assets/images/gorras/B3A.webp'] },
-      { id: 'B4', nombre: 'EL BARBAS HATS X CT - ROCKSTAR I CT', precio: '₡25.000', agotado: true, foto: 'assets/images/gorras/B4F.webp', fotos: ['assets/images/gorras/B4F.webp','assets/images/gorras/B4L.webp','assets/images/gorras/B4LD.webp'] },
-      { id: 'B5', nombre: 'BARBAS HATS GORRA - CHROME III EDICIÓN', agotado: true, precio: '₡25.000', foto: 'assets/images/gorras/B5F.webp', fotos: ['assets/images/gorras/B5F.webp','assets/images/gorras/B5L.webp','assets/images/gorras/B5LI.webp'] },
-      { id: 'B6', nombre: 'BARBAS HATS - THE BLACK 77', precio: '₡25.000', agotado: true, foto: 'assets/images/gorras/B6F.webp', fotos: ['assets/images/gorras/B6F.webp','assets/images/gorras/B6L.webp','assets/images/gorras/B6A.webp'] },
-    ]
-  },
-  'Dandy': {
-    modelos: [
-      { id: 'D1', nombre: 'DANDY HATS - DANDYWOOD PURP', precio: '₡25.000', foto: 'assets/images/gorras/D1F.webp', fotos: ['assets/images/gorras/D2.webp','assets/images/gorras/D3.webp','assets/images/gorras/D4.webp'] },
-      { id: 'D2', nombre: 'GORRA DANDY HATS - CLAVE ALI ROSADA', precio: '₡25.000', foto: 'assets/images/gorras/D2F.webp', fotos: ['assets/images/gorras/D2F.webp','assets/images/gorras/D3F.webp','assets/images/gorras/D4A.webp'] },
-      { id: 'D3', nombre: 'DANDY HATS X TOMBOCHIO — FOR ALL OUR HATERS', precio: '₡25.000', agotado: true, foto: 'assets/images/gorras/D3D.webp', fotos: ['assets/images/gorras/D3D.webp','assets/images/gorras/D3L.webp','assets/images/gorras/D3A.webp'] },
-    ]
-  },
-  '31 Hats': {
-    modelos: [
-      { id: '31-1', nombre: 'GORRA 31 HATS - EL MAGO TOTAL BLACK', precio: '₡25.000', foto: 'assets/images/gorras/M1F.webp', fotos: ['assets/images/gorras/M1F.webp','assets/images/gorras/M1L.webp','assets/images/gorras/M1A.png'] },
-      { id: '31-2', nombre: 'GORRA 31 - HATS BACKPACK BOYZ ROJA', precio: '₡25.000', foto: 'assets/images/gorras/M2F.webp', fotos: ['assets/images/gorras/M2F.webp','assets/images/gorras/M2L.webp','assets/images/gorras/M2A.webp'] },
-      { id: '31-3', nombre: '31 HATS X EL MAGO — M ROJA', precio: '₡25.000', agotado: true, foto: 'assets/images/gorras/M3F.webp', fotos: ['assets/images/gorras/M3LI.webp','assets/images/gorras/M3L.webp','assets/images/gorras/M3A.webp'] },
-      { id: '31-4', nombre: 'GORRA 31 HATS - TOTAL BLACK NY FLAMES', precio: '₡25.000', foto: 'assets/images/gorras/M4F.webp', fotos: ['assets/images/gorras/M4F.webp','assets/images/gorras/M4L.webp','assets/images/gorras/M4A.webp'] },
-      { id: '31-5', nombre: 'GORRA 31 HATS - EL MAGO FOREVER WINGS', precio: '₡25.000', foto: 'assets/images/gorras/M5F.webp', fotos: ['assets/images/gorras/M5L.webp','assets/images/gorras/M5LI.webp','assets/images/gorras/M5A.webp'] },
-      { id: '31-6', nombre: 'GORRA 31 HATS - PINK RECON', agotado: true, precio: '₡25.000', foto: 'assets/images/gorras/M6F.webp', fotos: ['assets/images/gorras/M6L.webp','assets/images/gorras/M6LI.webp','assets/images/gorras/M6A.webp'] },
-    ]
-  },
-  'Otras Marcas': {
-    modelos: [
-      { id: 'O1', nombre: 'GORRA BAEZ X SHIFU', precio: '₡25.000', agotado: true, foto: 'assets/images/gorras/O1F.webp', fotos: ['assets/images/gorras/O1L.webp','assets/images/gorras/O1LI.webp','assets/images/gorras/O1AB.webp'] },
-      { id: 'O2', nombre: 'GORRA BIGG BOSS - ESTRELLAS ROCKSTAR', precio: '₡25.000', foto: 'assets/images/gorras/O2F.webp', fotos: ['assets/images/gorras/O2L.webp','assets/images/gorras/O2LI.webp','assets/images/gorras/O2A.webp'] },
-      { id: 'O3', nombre: 'GORRA RUDE AWAKENINGS - CROWN OF THORNS PINK', agotado: true, precio: '₡25.000', foto: 'assets/images/gorras/O3F.webp', fotos: ['assets/images/gorras/O3F.webp','assets/images/gorras/O3L.webp','assets/images/gorras/O3LI.webp'] },
-      { id: 'O4', nombre: 'GORRA RUDE AWAKENINGS - NY BRIDE', precio: '₡25.000', foto: 'assets/images/gorras/O4F.webp', fotos: ['assets/images/gorras/O4L.webp','assets/images/gorras/O4LI.webp','assets/images/gorras/O4A.webp'] },
-      { id: 'O5', nombre: 'GORRA RUDE AWAKENINGS - LALALA ROSA', agotado: true, precio: '₡25.000', foto: 'assets/images/gorras/O5F.webp', fotos: ['assets/images/gorras/O5F.webp','assets/images/gorras/O5L.webp','assets/images/gorras/O5A.webp'] },
-      { id: 'O6', nombre: 'GORRA RICO HATS - "LA" VANCLEEF', precio: '₡25.000', agotado: true, foto: 'assets/images/gorras/O6F.webp', fotos: ['assets/images/gorras/O6F.webp','assets/images/gorras/O6L.webp','assets/images/gorras/O6LI.webp'] },
-      { id: 'O7', nombre: 'RICO HATS - TOTAL BLACK "LA" MAGO', precio: '₡25.000', foto: 'assets/images/gorras/07F.webp', fotos: ['assets/images/gorras/07F.webp','assets/images/gorras/07L.webp','assets/images/gorras/07LD.webp'] },
-      { id: 'O8', nombre: 'GORRA BIGG BOSS SAN JUDAS - CRYSTAL TOTAL BlACK', precio: '₡25.000', agotado: true, foto: 'assets/images/gorras/08F.webp', fotos: ['assets/images/gorras/08FF.webp','assets/images/gorras/08LD.webp','assets/images/gorras/08LI.webp'] },
-    ]
-  }
+// Cada modelo:
+//   id      → identificador único
+//   nombre  → nombre que se muestra
+//   precio  → texto del precio
+//   agotado → true si ya no hay unidades (opcional)
+//   foto    → foto del modelo
+const COLECCION = {
+  modelos: [
+    { id: 'N1', nombre: 'Rude Awakenings To sad to sin', precio: '₡25.000', foto: 'assets/images/gorras/rude1.webp' },
+    { id: 'N2', nombre: 'Rude Awakenings IT IS FINISHED', precio: '₡25.000', foto: 'assets/images/gorras/rude2.webp' },
+    { id: 'N3', nombre: 'Rude Awakenings BLIND FAITH', precio: '₡25.000', agotado: true, foto: 'assets/images/gorras/rude3.webp' },
+    { id: 'N4', nombre: 'Rude Awakenings IN GOD WE TRUST', precio: '₡25.000', foto: 'assets/images/gorras/rude4.webp' },
+    { id: 'N5', nombre: 'Rude Awakenings HEAVEN AND DEATH III', precio: '₡25.000', foto: 'assets/images/gorras/rude5.jpeg' },
+    { id: 'N6', nombre: 'Dreamer DTD PINK', precio: '₡25.000', foto: 'assets/images/gorras/dreamer1.webp' },
+    { id: 'N7', nombre: 'Dreamer DTD BLACK', precio: '₡25.000', foto: 'assets/images/gorras/dreamer2.webp' },
+    { id: 'N8', nombre: 'REBEL HATS SPECTER', precio: '₡25.000', foto: 'assets/images/gorras/rebel1.png' },
+    { id: 'N9', nombre: 'REBEL HATS RAPTOR', precio: '₡25.000', foto: 'assets/images/gorras/rebel2.webp' },
+    { id: 'N10', nombre: 'REBEL HATS REAPER', precio: '₡25.000', foto: 'assets/images/gorras/rebel3.png' },
+    { id: 'N11', nombre: 'REBEL HATS PHANTOM', precio: '₡25.000', foto: 'assets/images/gorras/rebel4.png' },
+    { id: 'N12', nombre: 'DANDY HATS SUMMER 2.0', precio: '₡25.000', foto: 'assets/images/gorras/dandy1.png' },
+    { id: 'N13', nombre: 'DANDY HATS I AM STAR', precio: '₡25.000', foto: 'assets/images/gorras/dandy2.webp' },
+    { id: 'N14', nombre: 'THIRTY ONE STAY THIRTY', precio: '₡25.000', foto: 'assets/images/gorras/thirty1.webp' },
+    { id: 'N15', nombre: 'BIGG BOSS SAN JUDAS TOTAL BLACK', precio: '₡25.000', foto: 'assets/images/gorras/sanjudas.webp' },
+    { id: 'N16', nombre: 'CHUCKY HATS NARCOS', precio: '₡25.000', foto: 'assets/images/gorras/narcos.webp' },
+    { id: 'N17', nombre: 'NY ROJA', precio: '₡25.000', foto: 'assets/images/gorras/roja.webp' },
+    { id: 'N18', nombre: 'DANDY HATS ONLY THE BEST', precio: '₡25.000', foto: 'assets/images/gorras/dandy3.jpg' },
+    { id: 'N19', nombre: 'AB HATS LA SAGRADO CORAZÓN', precio: '₡25.000', foto: 'assets/images/gorras/abhats.png' },
+  ]
 };
 
-// ============================================================
-// SCROLL REVEAL — Intersection Observer
-// ============================================================
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('revealed');
-      revealObserver.unobserve(entry.target);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const encuadresImagen = new WeakMap();
+const TAMANO_ANALISIS_IMAGEN = 160;
+const OCUPACION_IMAGEN = 0.74;
+
+function normalizarImagen(img) {
+  if (!img.complete || !img.naturalWidth || !img.naturalHeight) return;
+
+  let encuadre = encuadresImagen.get(img);
+  if (!encuadre || encuadre.src !== img.currentSrc) {
+    const escala = Math.min(
+      TAMANO_ANALISIS_IMAGEN / img.naturalWidth,
+      TAMANO_ANALISIS_IMAGEN / img.naturalHeight
+    );
+    const ancho = Math.max(1, Math.round(img.naturalWidth * escala));
+    const alto = Math.max(1, Math.round(img.naturalHeight * escala));
+    const canvas = document.createElement('canvas');
+    canvas.width = ancho;
+    canvas.height = alto;
+    const contexto = canvas.getContext('2d', { willReadFrequently: true });
+    if (!contexto) {
+      console.error('No se pudo analizar una imagen del producto: el canvas no está disponible.');
+      return;
     }
-  });
-}, {
-  threshold: 0.15,
-  rootMargin: '0px 0px -40px 0px'
-});
+
+    contexto.drawImage(img, 0, 0, ancho, alto);
+    const pixeles = contexto.getImageData(0, 0, ancho, alto).data;
+    let izquierda = ancho;
+    let arriba = alto;
+    let derecha = -1;
+    let abajo = -1;
+
+    for (let y = 0; y < alto; y++) {
+      for (let x = 0; x < ancho; x++) {
+        const indice = (y * ancho + x) * 4;
+        if (pixeles[indice + 3] < 32 ||
+            (pixeles[indice] >= 238 && pixeles[indice + 1] >= 238 && pixeles[indice + 2] >= 238)) continue;
+        izquierda = Math.min(izquierda, x);
+        arriba = Math.min(arriba, y);
+        derecha = Math.max(derecha, x + 1);
+        abajo = Math.max(abajo, y + 1);
+      }
+    }
+
+    if (derecha < 0 || abajo < 0) return;
+    encuadre = {
+      src: img.currentSrc,
+      centroX: (izquierda + derecha) / 2 / ancho,
+      centroY: (arriba + abajo) / 2 / alto,
+      ancho: (derecha - izquierda) / ancho,
+      alto: (abajo - arriba) / alto,
+    };
+    encuadresImagen.set(img, encuadre);
+  }
+
+  const marco = img.parentElement;
+  if (!marco) return;
+  const anchoMarco = marco.clientWidth;
+  const altoMarco = marco.clientHeight;
+  if (!anchoMarco || !altoMarco) return;
+
+  const escalaImagen = Math.min(
+    anchoMarco / img.naturalWidth,
+    altoMarco / img.naturalHeight
+  );
+  const anchoVisible = img.naturalWidth * escalaImagen;
+  const altoVisible = img.naturalHeight * escalaImagen;
+  const offsetX = (anchoMarco - anchoVisible) / 2;
+  const offsetY = (altoMarco - altoVisible) / 2;
+  const centroX = offsetX + encuadre.centroX * anchoVisible;
+  const centroY = offsetY + encuadre.centroY * altoVisible;
+  const zoom = Math.min(anchoMarco, altoMarco) * OCUPACION_IMAGEN /
+    Math.max(encuadre.ancho * anchoVisible, encuadre.alto * altoVisible);
+
+  img.style.setProperty('--foto-x', `${((anchoMarco / 2 - centroX) * zoom).toFixed(2)}px`);
+  img.style.setProperty('--foto-y', `${((altoMarco / 2 - centroY) * zoom).toFixed(2)}px`);
+  img.style.setProperty('--foto-zoom', zoom.toFixed(3));
+}
 
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('[data-reveal]').forEach(el => {
-    revealObserver.observe(el);
-  });
-
-  initNavbar();
-  initHeroParallax();
-  initTiltCards();
-  const prepareDropCarousel = initDropCarousel();
-  initDropVideoIntro(prepareDropCarousel);
+  renderColeccion();
+  initCarrusel();
+  initToggleColeccion();
+  initDropCTA();
+  initFlujoPedido();
+  initMenu();
+  initNavegacion();
+  initRevelado();
+  initTextoAnimado();
   fixIOSVideo();
-   initMusica();
+  initMusica();
+});
+
+window.addEventListener('resize', () => {
+  document.querySelectorAll('.producto__img-wrap img, #detalle-img').forEach(normalizarImagen);
 });
 
 // ============================================================
-// VIDEO DESTACADO — al terminar, lleva al carrusel de videos
+// MENÚ MÓVIL
 // ============================================================
-function initVideoTimeline(video, timeline) {
-  const updateTimeline = () => {
-    if (!Number.isFinite(video.duration) || video.duration <= 0) return;
+function initMenu() {
+  const burger = document.querySelector('.navbar__burger');
+  const menu = document.getElementById('menu');
+  const navbar = document.getElementById('navbar');
+  if (!burger || !menu) return;
 
-    const duration = Math.round(video.duration * 10);
-    const currentTime = Math.round(video.currentTime * 10);
-    timeline.max = String(duration);
-    timeline.value = String(currentTime);
-    timeline.style.setProperty('--progress', `${(currentTime / duration) * 100}%`);
-    timeline.setAttribute('aria-valuetext', `${formatVideoTime(video.currentTime)} de ${formatVideoTime(video.duration)}`);
+  burger.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(open));
+    if (navbar) navbar.classList.toggle('menu-open', open);
+  });
+  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    menu.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+    if (navbar) navbar.classList.remove('menu-open');
+  }));
+}
+
+function initNavegacion() {
+  const navbar = document.getElementById('navbar');
+  const links = Array.from(document.querySelectorAll('.navbar__menu [data-seccion]'));
+  if (!navbar || !links.length) return;
+
+  const actualizarBarra = () => {
+    navbar.classList.toggle('is-scrolled', window.scrollY > 24);
+  };
+  actualizarBarra();
+  window.addEventListener('scroll', actualizarBarra, { passive: true });
+
+  if (!('IntersectionObserver' in window)) return;
+  const observador = new IntersectionObserver(entradas => {
+    const visibles = entradas
+      .filter(entrada => entrada.isIntersecting)
+      .sort((a, b) => Math.abs(a.boundingClientRect.top) - Math.abs(b.boundingClientRect.top));
+    if (!visibles.length) return;
+
+    const idActual = visibles[0].target.id;
+    links.forEach(link => {
+      if (link.dataset.seccion === idActual) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
+
+  links.forEach(link => {
+    const seccion = document.getElementById(link.dataset.seccion);
+    if (seccion) observador.observe(seccion);
+  });
+}
+
+function initRevelado() {
+  if (!('IntersectionObserver' in window) ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const elementos = document.querySelectorAll(
+    '.productos__header, .section > .section__wrap > .section__title, .paso, .section__text, .redes .btn-outline, .section__center .btn-outline'
+  );
+  if (!elementos.length) return;
+
+  const posiciones = new Map();
+  elementos.forEach(elemento => {
+    if (elemento.matches('.section__title')) elemento.dataset.textoRevelado = '';
+    const grupo = elemento.parentElement;
+    const indice = posiciones.get(grupo) || 0;
+    posiciones.set(grupo, indice + 1);
+    elemento.style.setProperty('--indice-revelado', indice);
+  });
+
+  const observador = new IntersectionObserver(entradas => {
+    entradas.forEach(entrada => {
+      if (!entrada.isIntersecting) return;
+      entrada.target.classList.add('is-visible');
+      observador.unobserve(entrada.target);
+    });
+  }, { threshold: 0.12 });
+
+  document.body.classList.add('revelado-activo');
+  elementos.forEach(elemento => {
+    elemento.dataset.revelar = '';
+    observador.observe(elemento);
+  });
+}
+
+function initTextoAnimado() {
+  const titulo = document.querySelector('.hero__title');
+  if (!titulo || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const texto = titulo.textContent.trim();
+  if (!texto) return;
+
+  titulo.setAttribute('aria-label', texto);
+  titulo.classList.add('is-typing');
+
+  let indice = 0;
+  titulo.replaceChildren();
+  texto.split(/(\s+)/).forEach(palabra => {
+    if (/^\s+$/.test(palabra)) {
+      titulo.append(document.createTextNode(palabra));
+      indice += Array.from(palabra).length;
+      return;
+    }
+
+    const grupo = document.createElement('span');
+    grupo.className = 'hero__word';
+    grupo.setAttribute('aria-hidden', 'true');
+    Array.from(palabra).forEach(letra => {
+      const caracter = document.createElement('span');
+      caracter.className = 'hero__char';
+      caracter.style.setProperty('--indice-letra', indice);
+      caracter.textContent = letra;
+      grupo.append(caracter);
+      indice += 1;
+    });
+    titulo.append(grupo);
+  });
+
+  window.setTimeout(() => titulo.classList.remove('is-typing'), indice * 32 + 450);
+}
+
+function initDropCTA() {
+  const boton = document.querySelector('.hero__inner a[href="#coleccion"]');
+  const coleccion = document.getElementById('coleccion');
+  const grid = document.getElementById('productos-grid');
+  const grupo = grid && grid.querySelector('.productos__grupo');
+  if (!boton || !coleccion || !grupo) return;
+
+  let limpiarAnimacion;
+  boton.addEventListener('click', () => {
+    coleccion.classList.remove('is-drop-entering');
+    const tarjetas = Array.from(grupo.querySelectorAll('.producto:not([hidden])'));
+    tarjetas.forEach(tarjeta => {
+      tarjeta.classList.remove('producto--entrada');
+      tarjeta.style.removeProperty('--indice-entrada');
+    });
+
+    void coleccion.offsetWidth;
+    coleccion.classList.add('is-drop-entering');
+    tarjetas.forEach((tarjeta, indice) => {
+      tarjeta.style.setProperty('--indice-entrada', indice);
+      tarjeta.classList.add('producto--entrada');
+    });
+
+    window.clearTimeout(limpiarAnimacion);
+    limpiarAnimacion = window.setTimeout(() => {
+      coleccion.classList.remove('is-drop-entering');
+      tarjetas.forEach(tarjeta => {
+        tarjeta.classList.remove('producto--entrada');
+        tarjeta.style.removeProperty('--indice-entrada');
+      });
+    }, 1500);
+  });
+}
+
+// ============================================================
+// COLECCIÓN — carrusel continuo de modelos
+// ============================================================
+function renderColeccion() {
+  const grid = document.getElementById('productos-grid');
+  if (!grid) return;
+
+  const modelos = COLECCION.modelos;
+  if (!modelos.length) {
+    grid.innerHTML = '<p class="productos__vacio">Próximamente</p>';
+    return;
+  }
+
+  const renderTarjetas = duplicado => modelos.map(m => {
+    const portada = m.foto || '';
+    return `
+      <button type="button"${duplicado ? ' tabindex="-1"' : ''} class="producto${m.agotado ? ' producto--agotado' : ''}" data-id="${esc(m.id)}">
+        <span class="producto__img-wrap">
+          <img src="${esc(portada)}" alt="${esc(m.nombre)}" loading="lazy" onerror="this.style.visibility='hidden'" />
+          ${m.agotado ? '<span class="producto__tag">Agotado</span>' : ''}
+          <span class="producto__ver" aria-hidden="true">Ver detalles <span>↗</span></span>
+        </span>
+        <span class="producto__nombre">${esc(m.nombre)}</span>
+        <span class="producto__precio">${esc(m.precio)}</span>
+      </button>`;
+  }).join('');
+
+  grid.innerHTML = `
+    <div class="productos__track">
+      <div class="productos__grupo">${renderTarjetas(false)}</div>
+      <div class="productos__grupo" aria-hidden="true">${renderTarjetas(true)}</div>
+    </div>
+    <button class="productos__flecha productos__flecha--anterior" type="button" aria-label="Modelos anteriores" data-desplazar="-1">‹</button>
+    <button class="productos__flecha productos__flecha--siguiente" type="button" aria-label="Más modelos" data-desplazar="1">›</button>`;
+
+  grid.querySelectorAll('.producto__img-wrap img').forEach(img => {
+    img.addEventListener('load', () => normalizarImagen(img));
+    if (img.complete && img.naturalWidth) normalizarImagen(img);
+  });
+
+  grid.addEventListener('click', e => {
+    const card = e.target.closest('.producto');
+    if (card && !grid.dataset.arrastrando) abrirDetalle(card.dataset.id);
+  });
+}
+
+function initToggleColeccion() {
+  const boton = document.getElementById('productos-toggle');
+  const grid = document.getElementById('productos-grid');
+  const track = grid && grid.querySelector('.productos__track');
+  const paginacion = document.getElementById('productos-paginacion');
+  const ayuda = document.getElementById('productos-ayuda');
+  const grupo = track && track.querySelector('.productos__grupo');
+  if (!boton || !grid || !track || !paginacion || !grupo) return;
+
+  const tarjetas = Array.from(grupo.querySelectorAll('.producto'));
+  const cantidadPaginas = Math.min(3, tarjetas.length);
+  let paginaActual = 1;
+
+  const mostrarPagina = (pagina, desplazar = false) => {
+    paginaActual = pagina;
+    const tamanioBase = Math.floor(tarjetas.length / cantidadPaginas);
+    const extras = tarjetas.length % cantidadPaginas;
+    const inicio = (pagina - 1) * tamanioBase + Math.min(pagina - 1, extras);
+    const fin = inicio + tamanioBase + (pagina <= extras ? 1 : 0);
+    tarjetas.forEach((tarjeta, indice) => {
+      tarjeta.hidden = indice < inicio || indice >= fin;
+    });
+
+    tarjetas.forEach(tarjeta => tarjeta.classList.remove('producto--entrada'));
+    const visibles = tarjetas.filter(tarjeta => !tarjeta.hidden);
+    visibles.forEach((tarjeta, indice) => tarjeta.style.setProperty('--indice-entrada', indice));
+    void grid.offsetWidth;
+    visibles.forEach(tarjeta => {
+      normalizarImagen(tarjeta.querySelector('.producto__img-wrap img'));
+      tarjeta.classList.add('producto--entrada');
+    });
+    if (desplazar && visibles[0]) {
+      visibles[0].scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start'
+      });
+    }
+
+    paginacion.innerHTML = `
+      <button class="productos__pagina productos__pagina--flecha" type="button" data-pagina="${paginaActual - 1}" ${paginaActual === 1 ? 'disabled' : ''} aria-label="Página anterior">‹</button>
+      ${Array.from({ length: cantidadPaginas }, (_, indice) => {
+        const numero = indice + 1;
+        return `<button class="productos__pagina" type="button" data-pagina="${numero}" ${numero === paginaActual ? 'aria-current="page"' : ''} aria-label="Página ${numero}">${numero}</button>`;
+      }).join('')}
+      <button class="productos__pagina productos__pagina--flecha" type="button" data-pagina="${paginaActual + 1}" ${paginaActual === cantidadPaginas ? 'disabled' : ''} aria-label="Página siguiente">›</button>`;
   };
 
-  timeline.addEventListener('input', () => {
-    if (Number.isFinite(video.duration)) {
-      video.currentTime = Number(timeline.value) / 10;
+  boton.addEventListener('click', () => {
+    const mostrarCompleto = grid.classList.toggle('is-completo');
+    boton.setAttribute('aria-expanded', String(mostrarCompleto));
+    boton.textContent = mostrarCompleto ? 'Volver al carrusel' : 'Ver drop completo';
+    track.style.transform = mostrarCompleto ? 'none' : '';
+    paginacion.hidden = !mostrarCompleto;
+    if (ayuda) ayuda.hidden = mostrarCompleto;
+    if (mostrarCompleto) mostrarPagina(1);
+    else tarjetas.forEach(tarjeta => {
+      tarjeta.hidden = false;
+      tarjeta.classList.remove('producto--entrada');
+    });
+  });
+
+  grid.addEventListener('animationend', e => {
+    if (!e.target.matches('.producto--entrada')) return;
+    e.target.classList.remove('producto--entrada');
+    e.target.style.removeProperty('--indice-entrada');
+  });
+
+  paginacion.addEventListener('click', e => {
+    const botonPagina = e.target.closest('[data-pagina]');
+    if (!botonPagina || botonPagina.disabled) return;
+    mostrarPagina(Number(botonPagina.dataset.pagina), true);
+  });
+}
+
+function initCarrusel() {
+  const grid = document.getElementById('productos-grid');
+  const track = grid && grid.querySelector('.productos__track');
+  const grupo = track && track.querySelector('.productos__grupo');
+  if (!grid || !track || !grupo) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const velocidad = 65;
+  let desplazamiento = 0;
+  let anchoGrupo = grupo.getBoundingClientRect().width;
+  let ultimoTiempo = 0;
+  let pointerId = null;
+  let inicioX = 0;
+  let inicioDesplazamiento = 0;
+  let arrastrando = false;
+  let sobreCarrusel = false;
+  let enfocado = false;
+  grid.querySelectorAll('[data-desplazar]').forEach(boton => {
+    boton.addEventListener('click', () => {
+      const tarjeta = grupo.querySelector('.producto');
+      const paso = tarjeta.getBoundingClientRect().width + parseFloat(getComputedStyle(grupo).gap || 0);
+      desplazamiento = ((desplazamiento + Number(boton.dataset.desplazar) * paso) % anchoGrupo + anchoGrupo) % anchoGrupo;
+      ultimoTiempo = performance.now();
+    });
+  });
+
+  const actualizar = tiempo => {
+    if (!ultimoTiempo) ultimoTiempo = tiempo;
+    const delta = Math.min((tiempo - ultimoTiempo) / 1000, 0.05);
+    ultimoTiempo = tiempo;
+
+    if (grid.classList.contains('is-completo')) {
+      track.style.transform = 'none';
+      requestAnimationFrame(actualizar);
+      return;
     }
-  });
-  video.addEventListener('durationchange', updateTimeline);
-  video.addEventListener('timeupdate', updateTimeline);
-  video.addEventListener('loadedmetadata', updateTimeline);
-}
 
-function formatVideoTime(seconds) {
-  const minutes = Math.floor(seconds / 60);
-  const remainingSeconds = Math.floor(seconds % 60);
-  return `${minutes}:${String(remainingSeconds).padStart(2, '0')}`;
-}
-
-function initDropVideoIntro(prepareCarousel) {
-  const trigger = document.getElementById('open-drop-video');
-  const overlay = document.getElementById('drop-video-intro');
-  const video = overlay?.querySelector('.drop-intro__video');
-  const dialog = overlay?.querySelector('.drop-intro__dialog');
-  const status = overlay?.querySelector('.drop-intro__status');
-  const timeline = overlay?.querySelector('.drop-intro__timeline');
-  const backgroundVideo = document.querySelector('.hero__video');
-  const dropSection = document.getElementById('catalogo');
-  const dropTitle = document.getElementById('drop-title');
-
-  if (!trigger || !overlay || !video || !dialog || !status || !timeline || !dropSection) return;
-
-  let previousFocus = null;
-  video.preload = 'none';
-  initVideoTimeline(video, timeline);
-
-  function closeIntro({ goToCards = false } = {}) {
-    if (goToCards) {
-      dropSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      overlay.classList.remove('is-visible');
+    if (!reduceMotion && !arrastrando && !sobreCarrusel && !enfocado && document.visibilityState === 'visible') {
+      desplazamiento = (desplazamiento + velocidad * delta) % anchoGrupo;
     }
 
-    const finishClosing = () => {
-      overlay.hidden = true;
-      overlay.classList.remove('is-visible', 'has-error');
-      document.body.classList.remove('drop-intro-open');
-      video.pause();
-      if (video.readyState > 0) video.currentTime = 0;
-      status.textContent = '';
-      if (backgroundVideo) backgroundVideo.play().catch(() => {});
+    track.style.transform = `translate3d(${-desplazamiento}px, 0, 0)`;
+    requestAnimationFrame(actualizar);
+  };
+  requestAnimationFrame(actualizar);
 
-      if (goToCards) {
-        dropTitle?.focus({ preventScroll: true });
-      } else {
-        previousFocus?.focus();
-      }
-    };
+  grid.addEventListener('pointerdown', e => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    pointerId = e.pointerId;
+    inicioX = e.clientX;
+    inicioDesplazamiento = desplazamiento;
+    arrastrando = false;
+  });
 
-    if (goToCards) {
-      window.setTimeout(finishClosing, 560);
-    } else {
-      overlay.classList.remove('is-visible');
-      finishClosing();
+  grid.addEventListener('pointermove', e => {
+    if (e.pointerId !== pointerId) return;
+    const delta = e.clientX - inicioX;
+    if (!arrastrando && Math.abs(delta) > 6) {
+      arrastrando = true;
+      grid.dataset.arrastrando = 'true';
+      grid.classList.add('is-dragging');
+      grid.setPointerCapture(pointerId);
     }
-  }
+    if (!arrastrando) return;
 
-  trigger.addEventListener('click', () => {
-    previousFocus = document.activeElement;
-    overlay.hidden = false;
-    overlay.classList.remove('has-error');
-    document.body.classList.add('drop-intro-open');
-    status.textContent = '';
-    backgroundVideo?.pause();
-    video.preload = 'auto';
-    if (video.networkState === HTMLMediaElement.NETWORK_EMPTY) video.load();
-    dialog.focus();
-
-    window.requestAnimationFrame(() => overlay.classList.add('is-visible'));
-    video.play().catch(error => {
-      console.error('No se pudo reproducir el video de presentación del drop.', error);
-      overlay.classList.add('has-error');
-      status.textContent = 'No se pudo reproducir el video. Verificá la ruta del archivo.';
-    });
+    desplazamiento = ((inicioDesplazamiento - delta) % anchoGrupo + anchoGrupo) % anchoGrupo;
   });
 
-  video.addEventListener('ended', () => {
-    prepareCarousel(true, false);
-    closeIntro({ goToCards: true });
-  });
-  video.addEventListener('error', () => {
-    console.error('No se pudo cargar assets/videos/Videodrop.mp4.');
-    overlay.classList.add('has-error');
-    status.textContent = 'No se pudo cargar el video de presentación.';
-  });
-  video.addEventListener('playing', () => {
-    overlay.classList.remove('has-error');
-    status.textContent = '';
-  });
-  overlay.addEventListener('keydown', event => {
-    if (event.key === 'Escape') closeIntro();
-  });
-}
-
-// ============================================================
-// CARRUSEL DROP — carga el video activo y precarga solo sus vecinos
-// ============================================================
-function initDropCarousel() {
-  const carousel = document.querySelector('.drop__carousel');
-  if (!carousel) return () => {};
-
-  const track = carousel.querySelector('.drop__track');
-  const viewport = carousel.querySelector('.drop__viewport');
-  const cards = Array.from(track.querySelectorAll('.drop-card'));
-  const videos = cards.map(card => card.querySelector('.drop-card__video'));
-  const dotsContainer = document.querySelector('.drop__dots');
-  const counter = document.querySelector('.drop__counter');
-  const previousButton = carousel.querySelector('.drop__arrow--prev');
-  const nextButton = carousel.querySelector('.drop__arrow--next');
-  let activeIndex = 0;
-  let swipeStartX = null;
-  let carouselVisible = false;
-  if (cards.length === 0) return () => {};
-
-  cards.forEach((card, index) => {
-    const video = videos[index];
-    video.removeAttribute('controls');
-    video.muted = true;
-    video.loop = true;
-    video.playsInline = true;
-    if (video.poster) card.classList.add('drop-card--has-poster');
-    initVideoTimeline(video, createDropTimeline(video, index));
-    createDropWhatsAppLink(card, index);
-
-    video.addEventListener('loadeddata', () => {
-      card.classList.add('drop-card--ready');
-      card.classList.remove('drop-card--load-error');
-      if (carouselVisible && index === activeIndex) playDropVideo(video);
-    });
-    video.addEventListener('error', () => {
-      card.classList.remove('drop-card--ready');
-      card.classList.add('drop-card--load-error');
-      card.querySelector('.drop-card__hint').textContent =
-        'No se pudo cargar el video. Revisá la conexión e intentá de nuevo.';
-    });
-    const dot = document.createElement('button');
-    dot.className = 'drop__dot';
-    dot.type = 'button';
-    dot.setAttribute('aria-label', `Ir al video ${index + 1}`);
-    dot.addEventListener('click', () => showSlide(index));
-    dotsContainer.appendChild(dot);
-  });
-
-  const dots = Array.from(dotsContainer.querySelectorAll('.drop__dot'));
-
-  function loadVideo(index, preload) {
-    const video = videos[index];
-    const source = video.dataset.videoSrc;
-    if (!source) return;
-
-    if (!video.hasAttribute('src')) {
-      video.src = source;
-      video.preload = preload;
-      video.load();
-    } else {
-      const shouldPromoteToAuto = preload === 'auto' && video.preload !== 'auto' && video.readyState < 2;
-      video.preload = preload;
-      if (shouldPromoteToAuto) video.load();
-    }
-  }
-
-  function playDropVideo(video) {
-    video.muted = true;
-    video.play().catch(error => {
-      console.error(`No se pudo reproducir el video ${video.dataset.videoSrc}.`, error);
-    });
-  }
-
-  function prepareNearbyVideos(index, preloadActive = false, preloadNext = false) {
-    const nextIndex = (index + 1) % cards.length;
-    videos.forEach((video, videoIndex) => {
-      if (videoIndex !== index && videoIndex !== nextIndex) video.preload = 'none';
-    });
-
-    loadVideo(index, preloadActive ? 'auto' : 'metadata');
-    if (nextIndex !== index) loadVideo(nextIndex, preloadNext ? 'auto' : 'metadata');
-  }
-
-  function showSlide(index, preloadActive = true) {
-    activeIndex = (index + cards.length) % cards.length;
-    track.style.transform = `translateX(-${activeIndex * 100}%)`;
-
-    cards.forEach((card, cardIndex) => {
-      const isActive = cardIndex === activeIndex;
-      card.setAttribute('aria-hidden', String(!isActive));
-      card.inert = !isActive;
-      if (!isActive) videos[cardIndex].pause();
-    });
-
-    prepareNearbyVideos(activeIndex, preloadActive, false);
-    if (carouselVisible && videos[activeIndex].readyState >= 2) playDropVideo(videos[activeIndex]);
-
-    dots.forEach((dot, dotIndex) => {
-      dot.setAttribute('aria-current', String(dotIndex === activeIndex));
-    });
-    counter.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
-  }
-
-  videos.forEach((video, index) => {
-    video.addEventListener('timeupdate', () => {
-      const isNearEnd = Number.isFinite(video.duration) && video.duration - video.currentTime <= 5;
-      if (carouselVisible && index === activeIndex && isNearEnd) {
-        loadVideo((index + 1) % cards.length, 'auto');
-      }
-    });
-  });
-
-  previousButton.addEventListener('click', () => showSlide(activeIndex - 1));
-  nextButton.addEventListener('click', () => showSlide(activeIndex + 1));
-
-  viewport.addEventListener('pointerdown', event => {
-    swipeStartX = event.clientX;
-  });
-  viewport.addEventListener('pointerup', event => {
-    if (swipeStartX === null) return;
-    const swipeDistance = event.clientX - swipeStartX;
-    swipeStartX = null;
-    if (Math.abs(swipeDistance) > 60) {
-      showSlide(activeIndex + (swipeDistance < 0 ? 1 : -1));
-    }
-  });
-  viewport.addEventListener('pointercancel', () => {
-    swipeStartX = null;
-  });
-
-  const visibilityObserver = new IntersectionObserver(([entry]) => {
-    carouselVisible = entry.isIntersecting;
-    if (carouselVisible) {
-      prepareNearbyVideos(activeIndex, true, false);
-      if (videos[activeIndex].readyState >= 2) playDropVideo(videos[activeIndex]);
-    } else {
-      videos[activeIndex].pause();
-    }
-  }, { threshold: 0.35 });
-  visibilityObserver.observe(viewport);
-
-  track.style.transform = 'translateX(0)';
-  cards.forEach((card, index) => {
-    card.setAttribute('aria-hidden', String(index !== 0));
-    card.inert = index !== 0;
-  });
-  dots.forEach((dot, index) => dot.setAttribute('aria-current', String(index === 0)));
-  counter.textContent = `01 / ${String(cards.length).padStart(2, '0')}`;
-  return (preloadActive = false, preloadNext = false) =>
-    prepareNearbyVideos(activeIndex, preloadActive, preloadNext);
-}
-
-function createDropTimeline(video, index) {
-  const timeline = document.createElement('input');
-  timeline.className = 'video-timeline drop-card__timeline';
-  timeline.type = 'range';
-  timeline.min = '0';
-  timeline.max = '1000';
-  timeline.value = '0';
-  timeline.step = '1';
-  timeline.setAttribute('aria-label', `Avance del video DROP ${String(index + 1).padStart(2, '0')}`);
-  video.parentElement.appendChild(timeline);
-  return timeline;
-}
-
-function createDropWhatsAppLink(card, index) {
-  const productName = document.getElementById('drop-title')?.textContent.trim() || 'DROP';
-  const message = encodeURIComponent(`Hola, quiero pedir información del ${productName}, video ${String(index + 1).padStart(2, '0')}.`);
-  const link = document.createElement('a');
-  link.className = 'btn-whatsapp drop-card__whatsapp';
-  link.href = `https://wa.me/${WHATSAPP}?text=${message}`;
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-  link.textContent = 'Pedir por WhatsApp';
-  card.appendChild(link);
-}
-
-// ============================================================
-// NAVBAR — shrink on scroll
-// ============================================================
-function initNavbar() {
-  const navbar = document.getElementById('navbar');
-  let ticking = false;
-
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      window.requestAnimationFrame(() => {
-        if (window.scrollY > 60) {
-          navbar.classList.add('scrolled');
-        } else {
-          navbar.classList.remove('scrolled');
-        }
-        ticking = false;
-      });
-      ticking = true;
-    }
-  });
-}
-
-// ============================================================
-// HERO PARALLAX — logo follows mouse
-// ============================================================
-function initHeroParallax() {
-  
-}
-
-// ============================================================
-// 3D TILT — subtle perspective effect on hover
-// ============================================================
-function initTiltCards() {
-  const cards = document.querySelectorAll('.tilt-card');
-
-  cards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width;
-      const y = (e.clientY - rect.top) / rect.height;
-
-      const rotateX = (0.5 - y) * 10;  // max ±5 degrees
-      const rotateY = (x - 0.5) * 10;  // max ±5 degrees
-
-      card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
-    });
-
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(800px) rotateX(0) rotateY(0) translateY(0)';
-    });
-  });
-}
-
-// ============================================================
-// STAGGERED ANIMATION — animate child cards one by one
-// ============================================================
-function animateStaggered(container, selector) {
-  const items = container.querySelectorAll(selector);
-  items.forEach((item, i) => {
-    item.style.opacity = '0';
-    item.style.transform = 'translateY(30px)';
-    item.style.transition = `opacity 1s ease ${i * 0.25}s, transform 1s ease ${i * 0.25}s`;
-    requestAnimationFrame(() => {
+  const terminarArrastre = e => {
+    if (e.pointerId !== pointerId) return;
+    if (arrastrando) {
       requestAnimationFrame(() => {
-        item.style.opacity = '1';
-        item.style.transform = 'translateY(0)';
+        delete grid.dataset.arrastrando;
       });
-    });
+    }
+    pointerId = null;
+    arrastrando = false;
+    grid.classList.remove('is-dragging');
+  };
+  grid.addEventListener('pointerup', terminarArrastre);
+  grid.addEventListener('pointercancel', terminarArrastre);
+  grid.addEventListener('mouseenter', () => { sobreCarrusel = true; });
+  grid.addEventListener('mouseleave', () => { sobreCarrusel = false; });
+  grid.addEventListener('focusin', () => { enfocado = true; });
+  grid.addEventListener('focusout', e => {
+    if (!grid.contains(e.relatedTarget)) enfocado = false;
+  });
+  window.addEventListener('resize', () => {
+    anchoGrupo = grupo.getBoundingClientRect().width;
+    desplazamiento %= anchoGrupo;
   });
 }
 
 // ============================================================
-// NIVEL 1 — Clic en una marca → mostrar sus modelos
+// DETALLE — información del modelo y opciones de WhatsApp
 // ============================================================
-function toggleCategoria(marcaId) {
-  const panel = document.getElementById('panel-' + marcaId);
-  const cards = document.querySelectorAll('.categoria__card');
-  const estaVisible = panel.classList.contains('visible');
+function abrirDetalle(id) {
+  const modelo = COLECCION.modelos.find(m => m.id === id);
+  if (!modelo) return;
 
-  // Cerrar todo
-  Object.keys(marcas).forEach(cat => {
-    document.getElementById('panel-' + cat).classList.remove('visible');
+  const principal = document.getElementById('detalle-img');
+  const wa = document.getElementById('detalle-wa');
+  const video = document.getElementById('detalle-video');
+  const formPedido = document.getElementById('detalle-pedido');
+  const iniciarPedido = document.getElementById('detalle-iniciar-pedido');
+
+  document.getElementById('detalle-nombre').textContent = modelo.nombre;
+  document.getElementById('detalle-precio').textContent = modelo.precio;
+  principal.style.visibility = '';
+  principal.addEventListener('load', () => normalizarImagen(principal), { once: true });
+  principal.src = modelo.foto || '';
+  if (principal.complete && principal.naturalWidth) normalizarImagen(principal);
+  principal.alt = modelo.nombre;
+  principal.onerror = () => { principal.style.visibility = 'hidden'; };
+
+  formPedido.reset();
+  formPedido.hidden = true;
+  formPedido.querySelector('input[name="envio"][value^="Envío por Correos"]').disabled = false;
+  iniciarPedido.hidden = false;
+  wa.hidden = true;
+  wa.removeAttribute('href');
+  wa.classList.add('is-disabled');
+  wa.setAttribute('aria-disabled', 'true');
+  wa.setAttribute('tabindex', '-1');
+
+  const textoVideo = encodeURIComponent(`Hola, quiero ver más de este modelo: ${modelo.nombre}.`);
+  video.href = `https://wa.me/${WHATSAPP}?text=${textoVideo}`;
+
+  if (modelo.agotado) {
+    iniciarPedido.disabled = true;
+    iniciarPedido.textContent = 'Agotado';
+  } else {
+    iniciarPedido.disabled = false;
+    iniciarPedido.textContent = 'Pedir por WhatsApp';
+  }
+
+  abrirOverlay('detalleOverlay');
+  normalizarImagen(principal);
+}
+
+function initFlujoPedido() {
+  const iniciarPedido = document.getElementById('detalle-iniciar-pedido');
+  const form = document.getElementById('detalle-pedido');
+  const confirmar = document.getElementById('detalle-wa');
+  const nombre = document.getElementById('detalle-nombre');
+  if (!iniciarPedido || !form || !confirmar || !nombre) return;
+
+  iniciarPedido.addEventListener('click', () => {
+    form.hidden = false;
+    iniciarPedido.hidden = true;
+    form.querySelector('input[name="pago"]').focus();
   });
-  cards.forEach(c => c.classList.remove('activa'));
-  cerrarDetalle();
 
-  if (!estaVisible) {
-    // Renderizar modelos si el panel está vacío
-    if (!panel.dataset.rendered) {
-      renderModelos(marcaId, panel);
-      panel.dataset.rendered = 'true';
+  form.addEventListener('change', () => {
+    const pago = form.querySelector('input[name="pago"]:checked');
+    const envioCorreos = form.querySelector('input[name="envio"][value^="Envío por Correos"]');
+    const envioLiberia = form.querySelector('input[name="envio"][value^="Entrega personal"]');
+
+    if (pago && pago.value === 'Efectivo (pago contra entrega)') {
+      envioLiberia.checked = true;
+      envioCorreos.disabled = true;
+    } else {
+      envioCorreos.disabled = false;
     }
 
-    panel.classList.add('visible');
+    const envio = form.querySelector('input[name="envio"]:checked');
+    if (!pago || !envio) {
+      confirmar.hidden = true;
+      confirmar.removeAttribute('href');
+      confirmar.classList.add('is-disabled');
+      confirmar.setAttribute('aria-disabled', 'true');
+      confirmar.setAttribute('tabindex', '-1');
+      return;
+    }
 
-    // Stagger animate the model cards
-    animateStaggered(panel, '.modelo__card');
-
-    const idx = Object.keys(marcas).indexOf(marcaId);
-    if (cards[idx]) cards[idx].classList.add('activa');
-
-    setTimeout(() => {
-      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 100);
-  }
-}
-
-// ============================================================
-// RENDERIZAR MODELOS (cards de portada)
-// ============================================================
-function renderModelos(marcaId, panel) {
-  const modelos = marcas[marcaId].modelos;
-
-  panel.innerHTML = `
-    <h3 class="panel__title">${marcaId} — Modelos disponibles</h3>
-    <div class="modelos__grid">
-      ${modelos.map(m => `
-        <div class="modelo__card" onclick="abrirDetalle('${marcaId}', '${m.id}')">
-          <div class="modelo__img-wrap">
-            <img src="${m.foto}" alt="${m.nombre}" />
-            ${m.agotado ? '<img src="assets/images/gorras/agotado.png" class="modelo__agotado" />' : ''}
-          </div>
-          <p class="modelo__nombre">${m.nombre}</p>
-          <p class="modelo__precio">${m.precio}</p>
-          <span class="modelo__ver">Ver fotos →</span>
-        </div>
-      `).join('')}
-    </div>
-    <div class="detalle__panel" id="detalle-${marcaId}"></div>
-  `;
-}
-
-// ============================================================
-// NIVEL 2 — Clic en un modelo → mostrar 3 fotos + WhatsApp
-// ============================================================
-function abrirDetalle(marcaId, modeloId) {
-  const modelo = marcas[marcaId].modelos.find(m => m.id === modeloId);
-  const detallePanel = document.getElementById('detalle-' + marcaId);
-
-  // Quitar selección previa de cards del mismo panel
-  const modelCards = document.querySelectorAll(`#panel-${marcaId} .modelo__card`);
-  modelCards.forEach(c => c.classList.remove('activa'));
-
-  // Marcar la card seleccionada
-  const idx = marcas[marcaId].modelos.findIndex(m => m.id === modeloId);
-  if (modelCards[idx]) modelCards[idx].classList.add('activa');
-
-  const mensaje = encodeURIComponent(`Hola! Me interesa este modelo: ${modelo.nombre}. ¿Sigue disponible?`);
-  const waLink = `https://wa.me/${WHATSAPP}?text=${mensaje}`;
-
-  detallePanel.innerHTML = `
-    <div class="detalle__inner">
-      <h4 class="detalle__titulo">${modelo.nombre} — ${modelo.precio}</h4>
-      <div class="detalle__fotos">
-        ${modelo.fotos.map((f, i) => `
-          <div class="detalle__foto-wrap">
-            <img src="${f}" alt="${modelo.nombre} foto ${i+1}" />
-          </div>
-        `).join('')}
-      </div>
-      <a href="${waLink}" target="_blank" class="btn-whatsapp detalle__wa">
-        <svg class="btn-whatsapp__icon" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-        </svg>
-        Pedir por WhatsApp
-      </a>
-    </div>
-  `;
-
-  detallePanel.classList.add('visible');
-
-  setTimeout(() => {
-    detallePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, 100);
-}
-
-// ============================================================
-// CERRAR DETALLE
-// ============================================================
-function cerrarDetalle() {
-  document.querySelectorAll('.detalle__panel').forEach(p => {
-    p.classList.remove('visible');
-    p.innerHTML = '';
+    const mensaje = [
+      'Hola, quiero pedir una gorra.',
+      `Modelo: ${nombre.textContent}.`,
+      `Método de pago: ${pago.value}.`,
+      `Método de envío: ${envio.value}.`
+    ].join('\n');
+    confirmar.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+    confirmar.hidden = false;
+    confirmar.classList.remove('is-disabled');
+    confirmar.removeAttribute('aria-disabled');
+    confirmar.removeAttribute('tabindex');
   });
-  document.querySelectorAll('.modelo__card').forEach(c => c.classList.remove('activa'));
+
+  confirmar.addEventListener('click', e => {
+    if (confirmar.getAttribute('aria-disabled') === 'true') e.preventDefault();
+  });
 }
-function abrirModal() {
-  document.getElementById('modalOverlay').classList.add('visible');
+
+function cerrarDetalle() { cerrarOverlay('detalleOverlay'); }
+
+// ============================================================
+// MODALES (Nosotros y detalle)
+// ============================================================
+let ultimoFoco = null;
+
+function abrirOverlay(id) {
+  const overlay = document.getElementById(id);
+  if (!overlay) return;
+  ultimoFoco = document.activeElement;
+  overlay.classList.add('visible');
   document.body.style.overflow = 'hidden';
+  const cerrar = overlay.querySelector('.modal__close');
+  if (cerrar) cerrar.focus();
 }
 
-function cerrarModal() {
-  document.getElementById('modalOverlay').classList.remove('visible');
-  document.body.style.overflow = '';
+function cerrarOverlay(id) {
+  const overlay = document.getElementById(id);
+  if (!overlay) return;
+  overlay.classList.remove('visible');
+  if (!document.querySelector('.modal__overlay.visible')) document.body.style.overflow = '';
+  if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
 }
 
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') cerrarModal();
+function abrirModal() { abrirOverlay('modalOverlay'); }
+function cerrarModal() { cerrarOverlay('modalOverlay'); }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    cerrarModal();
+    cerrarDetalle();
+  }
 });
+
 // ============================================================
 // FIX iOS — Video autoplay y reanudar al volver
 // ============================================================
@@ -573,28 +640,19 @@ function fixIOSVideo() {
   const video = document.querySelector('.hero__video');
   if (!video) return;
 
-  // Forzar play al cargar
   video.play().catch(() => {});
 
-  // Reanudar si se congela al volver a la página
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && !document.body.classList.contains('drop-intro-open')) {
-      video.play().catch(() => {});
-    }
+    if (document.visibilityState === 'visible') video.play().catch(() => {});
   });
 
-  // Reanudar si la app vuelve al foco
-  window.addEventListener('pageshow', () => {
-    if (!document.body.classList.contains('drop-intro-open')) video.play().catch(() => {});
-  });
+  window.addEventListener('pageshow', () => video.play().catch(() => {}));
 
-  // Reanudar si se pausa solo
   video.addEventListener('pause', () => {
-    setTimeout(() => {
-      if (!document.body.classList.contains('drop-intro-open')) video.play().catch(() => {});
-    }, 300);
+    setTimeout(() => video.play().catch(() => {}), 300);
   });
 }
+
 // ============================================================
 // MÚSICA DE FONDO
 // ============================================================
@@ -602,31 +660,31 @@ function initMusica() {
   const audio = new Audio('assets/audio/beat.mpeg');
   audio.loop = true;
   audio.volume = 0.1;
-  let iniciando = false;
-  let iniciada = false;
+  const boton = document.getElementById('musica-toggle');
+  if (!boton) return;
 
-  const iniciarMusica = async () => {
-    if (iniciando || iniciada) return;
-    iniciando = true;
-
+  boton.addEventListener('click', async () => {
+    if (!audio.paused) {
+      audio.pause();
+      boton.textContent = 'Activar música';
+      boton.removeAttribute('title');
+      boton.setAttribute('aria-pressed', 'false');
+      return;
+    }
     try {
       await audio.play();
-      iniciada = true;
-      document.removeEventListener('touchstart', iniciarMusica);
-      document.removeEventListener('click', iniciarMusica);
-      document.removeEventListener('keydown', iniciarMusica);
+      boton.textContent = 'Pausar música';
+      boton.removeAttribute('title');
+      boton.setAttribute('aria-pressed', 'true');
     } catch (error) {
       console.error('No se pudo iniciar la música de fondo.', error);
-    } finally {
-      iniciando = false;
+      boton.textContent = 'Reintentar música';
+      boton.title = 'No se pudo reproducir la música. Puedes intentarlo de nuevo.';
+      boton.setAttribute('aria-pressed', 'false');
     }
-  };
+  });
 
   audio.addEventListener('error', () => {
     console.error('No se pudo cargar assets/audio/beat.mpeg.', audio.error);
   });
-
-  document.addEventListener('keydown', iniciarMusica);
-  document.addEventListener('touchstart', iniciarMusica, { passive: true });
-  document.addEventListener('click', iniciarMusica);
 }
