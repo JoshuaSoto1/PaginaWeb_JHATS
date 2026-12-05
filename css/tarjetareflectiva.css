@@ -1,0 +1,50 @@
+/* =========================================================
+   TARJETAS REFLECTIVAS — "¿Cómo comprar?"
+   Se activan solo si el navegador soporta WebGL2 (el JS agrega la clase
+   .reflective-card). Si no, las tarjetas conservan su diseño de siempre.
+   ========================================================= */
+
+.paso.reflective-card {
+  display: flex; padding: 0; border: 0; background: none;
+  perspective: 900px; touch-action: pan-y; color: var(--rc-ink, #fff);
+  -webkit-user-select: none; user-select: none;
+}
+.paso.reflective-card:hover { border-color: transparent; background: none; }
+
+.reflective-card__body {
+  position: relative; box-sizing: border-box; flex: 1; width: 100%; min-width: 0;
+  overflow: hidden; isolation: isolate;
+  border-radius: var(--rc-radius, 18px);
+  background: var(--rc-base, #08090b);
+  box-shadow: var(--rc-shadow, none);
+  transform: translate3d(0, var(--rc-lift, 0px), 0) rotateX(var(--rc-rotate-x, 0deg)) rotateY(var(--rc-rotate-y, 0deg));
+  opacity: var(--rc-presence, 1);
+  will-change: transform;
+}
+
+/* La placa dibujada por WebGL va detrás del contenido */
+.reflective-card__canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+
+/* El contenido conserva el relleno que tenían las tarjetas */
+.paso.reflective-card .reflective-card__content { position: relative; z-index: 1; box-sizing: border-box; padding: 38px 28px; }
+
+/* Texto un poco más claro y con sombra para que se lea sobre la franja brillante de la placa */
+.paso.reflective-card h3 { text-shadow: 0 1px 3px rgba(0, 0, 0, .6); }
+.paso.reflective-card p { color: #dfe3e8; text-shadow: 0 1px 3px rgba(0, 0, 0, .65); }
+
+/* Borde interior con brillo */
+.reflective-card__rim {
+  position: absolute; inset: 0; z-index: 2; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 0 0 1px var(--rc-rim, rgba(255,255,255,.07)), inset 0 1px 0 var(--rc-rim-highlight, rgba(255,255,255,.1));
+}
+
+@media (max-width: 600px) {
+  .paso.reflective-card .reflective-card__content { padding: 32px 18px 22px; }
+}
+@media (max-width: 360px) {
+  .paso.reflective-card .reflective-card__content { padding: 32px 22px 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reflective-card__body { will-change: auto; }
+}

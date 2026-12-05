@@ -1,0 +1,67 @@
+/* =========================================================
+   ¿CÓMO COMPRAR? — DepthText (3D) + BlurText (desenfoque)
+   ========================================================= */
+
+/* Cabecera: deja aire para la inclinación 3D del título */
+.como__cabecera { display: flex; justify-content: center; margin-bottom: 64px; }
+.como__cabecera .section__title { margin-bottom: 0; line-height: 1; }
+
+/* ---- DepthText ---- */
+.depth-text {
+  display: inline-block;
+  perspective: var(--depth-text-perspective, 900px);
+  perspective-origin: 50% 48%;
+  isolation: isolate;
+}
+.depth-text__stage {
+  position: relative; display: inline-grid; place-items: center;
+  transform-style: preserve-3d; transform-origin: 50% 50%; will-change: transform;
+}
+.depth-text__layer, .depth-text__face {
+  grid-area: 1 / 1; display: inline-block;
+  font-size: var(--depth-text-font-size); font-weight: var(--depth-text-font-weight);
+  line-height: 0.86; letter-spacing: var(--depth-text-letter-spacing, -0.065em); white-space: nowrap;
+  user-select: none; transform-style: preserve-3d; backface-visibility: hidden;
+  font-kerning: normal; text-rendering: geometricPrecision;
+}
+.depth-text__layer { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.depth-text__layer--back { text-shadow: var(--depth-text-shadow); }
+.depth-text__face {
+  position: relative; z-index: 1; color: var(--depth-text-face-color);
+  text-shadow: var(--depth-text-face-shadow); transform: translateZ(0.6px);
+}
+
+/* Número de cada paso (esquina superior derecha de la tarjeta) */
+.paso__num.depth-text { opacity: 1; }
+.paso__num.depth-text .depth-text__stage { transform-origin: 100% 50%; }
+
+/* ---- BlurText ---- */
+.blur-text__sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.blur-text__palabra { display: inline-block; white-space: nowrap; }
+.blur-text__pieza { display: inline-block; opacity: 0; filter: blur(8px); will-change: transform, filter, opacity; }
+.blur-text__pieza.is-done { opacity: 1; filter: none; will-change: auto; }
+
+/* ---- Icono: entra con un pequeño "pop" cuando la tarjeta se revela ---- */
+.revelado-activo .paso .icon { opacity: 0; }
+.revelado-activo .paso.is-visible .icon {
+  animation: paso-icono .7s cubic-bezier(.2,.9,.3,1.25) both;
+  animation-delay: calc(var(--indice-revelado, 0) * 140ms + 120ms);
+}
+@keyframes paso-icono {
+  from { opacity: 0; transform: scale(.55) rotate(-14deg); filter: blur(5px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@media (max-width: 600px) {
+  .como__cabecera { margin-bottom: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .depth-text__stage { will-change: auto; }
+  .blur-text__pieza { opacity: 1; filter: none; }
+  .revelado-activo .paso .icon { opacity: 1; }
+  .revelado-activo .paso.is-visible .icon { animation: none; }
+}

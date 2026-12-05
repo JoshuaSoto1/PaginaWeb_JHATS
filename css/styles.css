@@ -286,20 +286,47 @@ img { display: block; max-width: 100%; }
 .producto--entrada { animation: producto-entrada .45s cubic-bezier(.2,.7,.25,1) both; animation-delay: calc(var(--indice-entrada, 0) * 55ms); }
 @keyframes producto-entrada { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-.producto__img-wrap { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; background: #fff; }
+/* ===== ESCENA DE GORRA: fondo oscuro con podio; la gorra (PNG/WebP sin fondo) se apoya encima ===== */
+.escena { position: relative; display: block; overflow: hidden; aspect-ratio: 832 / 1248; background: #000; isolation: isolate; }
+.escena::before {
+  position: absolute; inset: 0; z-index: 0; content: "";
+  background: url("../assets/images/escena/fondo.jpg") center / cover no-repeat;
+}
+.escena__contacto {
+  position: absolute; z-index: 1; left: 49.5%; top: 68.4%; width: 26%; height: 1.8%;
+  transform: translate(-50%, -50%); border-radius: 50%; background: #000;
+  filter: blur(6px); opacity: .65; pointer-events: none;
+}
+.escena__gorra {
+  position: absolute; z-index: 2; left: 49.5%; top: 68.6%; width: 34%; height: auto; max-width: none;
+  transform: translate(-50%, -100%) scale(var(--foto-hover-zoom, 1)); transform-origin: 50% 100%;
+  transition: transform .65s cubic-bezier(.2,.7,.25,1); pointer-events: none;
+}
+/* Animación de encendido (solo en el detalle): luz apagada -> la gorra baja -> parpadeo de luz */
+.escena--anim::before { filter: brightness(.1); transition: filter 1s ease; }
+.escena--anim.on::before { animation: escena-enc 1.2s forwards; }
+.escena--anim .escena__contacto { opacity: 0; transition: opacity 1s; }
+.escena--anim.on .escena__contacto { opacity: .65; }
+.escena--anim .escena__gorra { opacity: 0; filter: brightness(.1); }
+.escena--anim.on .escena__gorra {
+  opacity: 1; filter: brightness(1.02);
+  transition: filter 1s ease, opacity .5s, transform .8s cubic-bezier(.2,.8,.2,1);
+}
+.escena--anim .escena__gorra.entra { transform: translate(-50%, -115%); }
+@keyframes escena-enc {
+  0% { filter: brightness(.1); } 10% { filter: brightness(.9); } 18% { filter: brightness(.15); }
+  30% { filter: brightness(1); } 40% { filter: brightness(.4); } 100% { filter: brightness(1); }
+}
+
+.producto__img-wrap { overflow: hidden; }
 .producto__img-wrap::after {
-  position: absolute; inset: 45% 0 0; pointer-events: none; content: "";
+  position: absolute; inset: 45% 0 0; z-index: 3; pointer-events: none; content: "";
   background: linear-gradient(transparent, rgba(0,0,0,.48)); opacity: 0;
   transition: opacity .3s;
 }
-.producto__img-wrap img {
-  width: 100%; height: 100%; object-fit: contain;
-  transform: translate(var(--foto-x, 0px), var(--foto-y, 0px)) scale(var(--foto-zoom, 1)) scale(var(--foto-hover-zoom, 1));
-  transform-origin: center; transition: transform .65s cubic-bezier(.2,.7,.25,1);
-}
-.producto:hover .producto__img-wrap img { --foto-hover-zoom: 1.05; }
+.producto:hover .producto__img-wrap .escena__gorra { --foto-hover-zoom: 1.05; }
 .producto__ver {
-  position: absolute; right: 14px; bottom: 14px; left: 14px; z-index: 1;
+  position: absolute; right: 14px; bottom: 14px; left: 14px; z-index: 4;
   display: flex; align-items: center; justify-content: space-between;
   padding: 10px 12px; border: 1px solid rgba(255,255,255,.55);
   background: rgba(11,13,16,.72); color: #fff; font-size: 10px; font-weight: 600;
@@ -330,9 +357,9 @@ img { display: block; max-width: 100%; }
 }
 @keyframes drop-light-sweep { to { transform: translateX(110%); } }
 
-.producto--agotado .producto__img-wrap img { opacity: .4; }
+.producto--agotado .producto__img-wrap .escena__gorra { opacity: .4; }
 .producto__tag {
-  position: absolute; top: 14px; left: 14px; background: #fff; color: #111;
+  position: absolute; top: 14px; left: 14px; z-index: 4; background: #fff; color: #111;
   padding: 6px 12px; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
 }
 
@@ -406,13 +433,8 @@ img { display: block; max-width: 100%; }
   width: min(92%, 760px); max-height: 88vh; overflow: auto;
   background: var(--bg); border: 1px solid var(--line);
 }
-.detalle__galeria { display: flex; align-items: center; background: var(--bg3); }
-.detalle__principal { width: 100%; aspect-ratio: 1 / 1; overflow: hidden; }
-.detalle__principal img {
-  width: 100%; height: 100%; object-fit: contain;
-  transform: translate(var(--foto-x, 0px), var(--foto-y, 0px)) scale(var(--foto-zoom, 1));
-  transform-origin: center;
-}
+.detalle__galeria { display: flex; align-items: center; background: #000; }
+.detalle__principal { width: 100%; }
 .detalle__info { display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 12px; padding: 40px 30px 28px; }
 .detalle__nombre { font-size: clamp(22px, 2vw, 28px); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; line-height: 1.25; }
 .detalle__precio { font-size: 17px; color: var(--muted); }
@@ -502,8 +524,14 @@ img { display: block; max-width: 100%; }
 
 @media (max-width: 600px) {
   .detalle { grid-template-columns: 1fr; width: min(92%, 420px); }
-  .detalle__galeria { width: 100%; justify-content: center; max-height: none; background: #fff; }
-  .detalle__principal { width: 100%; height: auto; max-width: 100%; aspect-ratio: 1 / 1; }
+  .detalle__galeria { width: 100%; justify-content: center; max-height: none; background: #000; }
+  /* La escena ocupa TODO el ancho del modal (sin franjas laterales) y se recorta en altura.
+     Se reubican la gorra y la sombra con unidades de ancho del contenedor (cqw) para que
+     queden sobre el podio con el recorte. */
+  .detalle__principal { width: 100%; aspect-ratio: 1 / 1.08; container-type: inline-size; }
+  .detalle__principal::before { background-position: center 75%; }
+  .detalle__principal .escena__gorra { top: 71.4cqw; width: 34cqw; }
+  .detalle__principal .escena__contacto { top: 71.1cqw; width: 26cqw; height: 2.7cqw; }
   .detalle__info { gap: 9px; padding: 20px 20px 18px; }
   .detalle__nombre { font-size: 22px; }
   .detalle__precio { font-size: 16px; }

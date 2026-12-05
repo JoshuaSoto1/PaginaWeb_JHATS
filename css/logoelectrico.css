@@ -1,0 +1,27 @@
+/* =========================================================
+   LOGO ELÉCTRICO (navbar) — canvas WebGL sobre el texto "JHATS"
+   ========================================================= */
+
+/* El contenedor del efecto va centrado sobre el logo y es más grande que el texto
+   para que los rayos tengan espacio alrededor. */
+.navbar__logo .electric-logo {
+  position: absolute; left: 50%; top: 50%;
+  width: 300px; height: 84px; transform: translate(-50%, -50%);
+  overflow: visible;
+  /* desvanece los bordes: el resplandor del shader termina en el borde del canvas y marcaría un rectángulo */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
+                      linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
+              linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+  mask-composite: intersect;
+}
+
+/* Mientras no cargue el efecto se ve el texto; al activarse, el texto se desvanece
+   (sigue en el DOM para lectores de pantalla y como respaldo sin WebGL2). */
+.navbar__logo-texto { transition: opacity .8s ease; }
+.navbar__logo.has-electric .navbar__logo-texto { opacity: 0; }
+
+@media (max-width: 860px) {
+  .navbar__logo .electric-logo { width: 230px; height: 66px; }
+}

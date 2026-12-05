@@ -13,105 +13,27 @@ const COLECCION = {
   modelos: [
     { id: 'N1', nombre: 'Rude Awakenings To sad to sin', precio: '₡25.000', foto: 'assets/images/gorras/rude1.webp' },
     { id: 'N2', nombre: 'Rude Awakenings IT IS FINISHED', precio: '₡25.000', foto: 'assets/images/gorras/rude2.webp' },
-    { id: 'N3', nombre: 'Rude Awakenings BLIND FAITH', precio: '₡25.000', agotado: true, foto: 'assets/images/gorras/rude3.webp' },
+    { id: 'N3', nombre: 'Rude Awakenings BLIND FAITH', precio: '₡25.000', foto: 'assets/images/gorras/rude3.webp' },
     { id: 'N4', nombre: 'Rude Awakenings IN GOD WE TRUST', precio: '₡25.000', foto: 'assets/images/gorras/rude4.webp' },
-    { id: 'N5', nombre: 'Rude Awakenings HEAVEN AND DEATH III', precio: '₡25.000', foto: 'assets/images/gorras/rude5.jpeg' },
+    { id: 'N5', nombre: 'Rude Awakenings HEAVEN AND DEATH III', precio: '₡25.000', foto: 'assets/images/gorras/rude5.webp' },
     { id: 'N6', nombre: 'Dreamer DTD PINK', precio: '₡25.000', foto: 'assets/images/gorras/dreamer1.webp' },
     { id: 'N7', nombre: 'Dreamer DTD BLACK', precio: '₡25.000', foto: 'assets/images/gorras/dreamer2.webp' },
-    { id: 'N8', nombre: 'REBEL HATS SPECTER', precio: '₡25.000', foto: 'assets/images/gorras/rebel1.png' },
+    { id: 'N8', nombre: 'REBEL HATS SPECTER', precio: '₡25.000', agotado: true, foto: 'assets/images/gorras/rebel1.webp' },
     { id: 'N9', nombre: 'REBEL HATS RAPTOR', precio: '₡25.000', foto: 'assets/images/gorras/rebel2.webp' },
-    { id: 'N10', nombre: 'REBEL HATS REAPER', precio: '₡25.000', foto: 'assets/images/gorras/rebel3.png' },
-    { id: 'N11', nombre: 'REBEL HATS PHANTOM', precio: '₡25.000', foto: 'assets/images/gorras/rebel4.png' },
-    { id: 'N12', nombre: 'DANDY HATS SUMMER 2.0', precio: '₡25.000', foto: 'assets/images/gorras/dandy1.png' },
-    { id: 'N13', nombre: 'DANDY HATS I AM STAR', precio: '₡25.000', foto: 'assets/images/gorras/dandy2.webp' },
+    { id: 'N10', nombre: 'REBEL HATS REAPER', precio: '₡25.000', foto: 'assets/images/gorras/rebel3.webp' },
+    { id: 'N11', nombre: 'REBEL HATS PHANTOM', precio: '₡25.000', foto: 'assets/images/gorras/rebel4.webp' },
+    { id: 'N12', nombre: 'DANDY HATS SUMMER 2.0', precio: '₡25.000', foto: 'assets/images/gorras/dandy1.webp' },
+    { id: 'N13', nombre: 'DANDY HATS I AM STAR', precio: '₡25.000', agotado: true, foto: 'assets/images/gorras/dandy2.webp' },
     { id: 'N14', nombre: 'THIRTY ONE STAY THIRTY', precio: '₡25.000', foto: 'assets/images/gorras/thirty1.webp' },
     { id: 'N15', nombre: 'BIGG BOSS SAN JUDAS TOTAL BLACK', precio: '₡25.000', foto: 'assets/images/gorras/sanjudas.webp' },
     { id: 'N16', nombre: 'CHUCKY HATS NARCOS', precio: '₡25.000', foto: 'assets/images/gorras/narcos.webp' },
-    { id: 'N17', nombre: 'NY ROJA', precio: '₡25.000', foto: 'assets/images/gorras/roja.webp' },
-    { id: 'N18', nombre: 'DANDY HATS ONLY THE BEST', precio: '₡25.000', foto: 'assets/images/gorras/dandy3.jpg' },
-    { id: 'N19', nombre: 'AB HATS LA SAGRADO CORAZÓN', precio: '₡25.000', foto: 'assets/images/gorras/abhats.png' },
+    { id: 'N17', nombre: 'NY ROJA', precio: '₡25.000', agotado: true, foto: 'assets/images/gorras/roja.webp' },
+    { id: 'N18', nombre: 'DANDY HATS ONLY THE BEST', precio: '₡25.000', foto: 'assets/images/gorras/dandy3.webp' },
+    { id: 'N19', nombre: 'AB HATS LA SAGRADO CORAZÓN', precio: '₡25.000', foto: 'assets/images/gorras/abhats.webp' },
   ]
 };
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const encuadresImagen = new WeakMap();
-const TAMANO_ANALISIS_IMAGEN = 160;
-const OCUPACION_IMAGEN = 0.74;
-
-function normalizarImagen(img) {
-  if (!img.complete || !img.naturalWidth || !img.naturalHeight) return;
-
-  let encuadre = encuadresImagen.get(img);
-  if (!encuadre || encuadre.src !== img.currentSrc) {
-    const escala = Math.min(
-      TAMANO_ANALISIS_IMAGEN / img.naturalWidth,
-      TAMANO_ANALISIS_IMAGEN / img.naturalHeight
-    );
-    const ancho = Math.max(1, Math.round(img.naturalWidth * escala));
-    const alto = Math.max(1, Math.round(img.naturalHeight * escala));
-    const canvas = document.createElement('canvas');
-    canvas.width = ancho;
-    canvas.height = alto;
-    const contexto = canvas.getContext('2d', { willReadFrequently: true });
-    if (!contexto) {
-      console.error('No se pudo analizar una imagen del producto: el canvas no está disponible.');
-      return;
-    }
-
-    contexto.drawImage(img, 0, 0, ancho, alto);
-    const pixeles = contexto.getImageData(0, 0, ancho, alto).data;
-    let izquierda = ancho;
-    let arriba = alto;
-    let derecha = -1;
-    let abajo = -1;
-
-    for (let y = 0; y < alto; y++) {
-      for (let x = 0; x < ancho; x++) {
-        const indice = (y * ancho + x) * 4;
-        if (pixeles[indice + 3] < 32 ||
-            (pixeles[indice] >= 238 && pixeles[indice + 1] >= 238 && pixeles[indice + 2] >= 238)) continue;
-        izquierda = Math.min(izquierda, x);
-        arriba = Math.min(arriba, y);
-        derecha = Math.max(derecha, x + 1);
-        abajo = Math.max(abajo, y + 1);
-      }
-    }
-
-    if (derecha < 0 || abajo < 0) return;
-    encuadre = {
-      src: img.currentSrc,
-      centroX: (izquierda + derecha) / 2 / ancho,
-      centroY: (arriba + abajo) / 2 / alto,
-      ancho: (derecha - izquierda) / ancho,
-      alto: (abajo - arriba) / alto,
-    };
-    encuadresImagen.set(img, encuadre);
-  }
-
-  const marco = img.parentElement;
-  if (!marco) return;
-  const anchoMarco = marco.clientWidth;
-  const altoMarco = marco.clientHeight;
-  if (!anchoMarco || !altoMarco) return;
-
-  const escalaImagen = Math.min(
-    anchoMarco / img.naturalWidth,
-    altoMarco / img.naturalHeight
-  );
-  const anchoVisible = img.naturalWidth * escalaImagen;
-  const altoVisible = img.naturalHeight * escalaImagen;
-  const offsetX = (anchoMarco - anchoVisible) / 2;
-  const offsetY = (altoMarco - altoVisible) / 2;
-  const centroX = offsetX + encuadre.centroX * anchoVisible;
-  const centroY = offsetY + encuadre.centroY * altoVisible;
-  const zoom = Math.min(anchoMarco, altoMarco) * OCUPACION_IMAGEN /
-    Math.max(encuadre.ancho * anchoVisible, encuadre.alto * altoVisible);
-
-  img.style.setProperty('--foto-x', `${((anchoMarco / 2 - centroX) * zoom).toFixed(2)}px`);
-  img.style.setProperty('--foto-y', `${((altoMarco / 2 - centroY) * zoom).toFixed(2)}px`);
-  img.style.setProperty('--foto-zoom', zoom.toFixed(3));
-}
-
 document.addEventListener('DOMContentLoaded', () => {
   renderColeccion();
   initCarrusel();
@@ -124,10 +46,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initTextoAnimado();
   fixIOSVideo();
   initMusica();
-});
-
-window.addEventListener('resize', () => {
-  document.querySelectorAll('.producto__img-wrap img, #detalle-img').forEach(normalizarImagen);
 });
 
 // ============================================================
@@ -302,8 +220,9 @@ function renderColeccion() {
     const portada = m.foto || '';
     return `
       <button type="button"${duplicado ? ' tabindex="-1"' : ''} class="producto${m.agotado ? ' producto--agotado' : ''}" data-id="${esc(m.id)}">
-        <span class="producto__img-wrap">
-          <img src="${esc(portada)}" alt="${esc(m.nombre)}" loading="lazy" onerror="this.style.visibility='hidden'" />
+        <span class="producto__img-wrap escena">
+          <span class="escena__contacto" aria-hidden="true"></span>
+          <img class="escena__gorra" src="${esc(portada)}" alt="${esc(m.nombre)}" loading="lazy" onerror="this.style.visibility='hidden'" />
           ${m.agotado ? '<span class="producto__tag">Agotado</span>' : ''}
           <span class="producto__ver" aria-hidden="true">Ver detalles <span>↗</span></span>
         </span>
@@ -319,11 +238,6 @@ function renderColeccion() {
     </div>
     <button class="productos__flecha productos__flecha--anterior" type="button" aria-label="Modelos anteriores" data-desplazar="-1">‹</button>
     <button class="productos__flecha productos__flecha--siguiente" type="button" aria-label="Más modelos" data-desplazar="1">›</button>`;
-
-  grid.querySelectorAll('.producto__img-wrap img').forEach(img => {
-    img.addEventListener('load', () => normalizarImagen(img));
-    if (img.complete && img.naturalWidth) normalizarImagen(img);
-  });
 
   grid.addEventListener('click', e => {
     const card = e.target.closest('.producto');
@@ -358,10 +272,7 @@ function initToggleColeccion() {
     const visibles = tarjetas.filter(tarjeta => !tarjeta.hidden);
     visibles.forEach((tarjeta, indice) => tarjeta.style.setProperty('--indice-entrada', indice));
     void grid.offsetWidth;
-    visibles.forEach(tarjeta => {
-      normalizarImagen(tarjeta.querySelector('.producto__img-wrap img'));
-      tarjeta.classList.add('producto--entrada');
-    });
+    visibles.forEach(tarjeta => tarjeta.classList.add('producto--entrada'));
     if (desplazar && visibles[0]) {
       visibles[0].scrollIntoView({
         behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
@@ -514,11 +425,10 @@ function abrirDetalle(id) {
   document.getElementById('detalle-nombre').textContent = modelo.nombre;
   document.getElementById('detalle-precio').textContent = modelo.precio;
   principal.style.visibility = '';
-  principal.addEventListener('load', () => normalizarImagen(principal), { once: true });
   principal.src = modelo.foto || '';
-  if (principal.complete && principal.naturalWidth) normalizarImagen(principal);
   principal.alt = modelo.nombre;
   principal.onerror = () => { principal.style.visibility = 'hidden'; };
+  animarEscenaDetalle();
 
   formPedido.reset();
   formPedido.hidden = true;
@@ -542,7 +452,29 @@ function abrirDetalle(id) {
   }
 
   abrirOverlay('detalleOverlay');
-  normalizarImagen(principal);
+}
+
+// Escena del detalle: se apaga la luz, la gorra baja al podio y la luz parpadea al encender
+let temporizadoresEscena = [];
+function animarEscenaDetalle() {
+  const escena = document.getElementById('detalle-escena');
+  const gorra = document.getElementById('detalle-img');
+  if (!escena || !gorra) return;
+
+  temporizadoresEscena.forEach(clearTimeout);
+  temporizadoresEscena = [];
+  escena.classList.remove('on');
+  gorra.classList.add('entra');
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    escena.classList.add('on');
+    gorra.classList.remove('entra');
+    return;
+  }
+  temporizadoresEscena.push(window.setTimeout(() => {
+    escena.classList.add('on');
+    gorra.classList.remove('entra');
+  }, 450));
 }
 
 function initFlujoPedido() {
@@ -598,7 +530,11 @@ function initFlujoPedido() {
   });
 }
 
-function cerrarDetalle() { cerrarOverlay('detalleOverlay'); }
+function cerrarDetalle() {
+  temporizadoresEscena.forEach(clearTimeout);
+  temporizadoresEscena = [];
+  cerrarOverlay('detalleOverlay');
+}
 
 // ============================================================
 // MODALES (Nosotros y detalle)

@@ -36,11 +36,13 @@
     <meta name="twitter:image" content="https://jhatscr.com/assets/images/logo/LOGO_JHATS_NF.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/styles.css" />
-    <!-- PROXIMAMENTE: borra la siguiente linea para revelar el drop -->
-    <script src="js/proximamente.js"></script>
-    <noscript><style>html{background:#000!important}body{visibility:hidden!important}html::before{content:"Próximamente Nuevo Drop...";visibility:visible;position:fixed;inset:0;z-index:2147483647;background:#000;color:#fff;display:flex;align-items:center;justify-content:center;font:italic 500 2rem Montserrat,sans-serif}</style></noscript>
+    <link rel="stylesheet" href="css/familia.css" />
+    <link rel="stylesheet" href="css/comocomprar.css" />
+    <link rel="stylesheet" href="css/logoelectrico.css" />
+    <link rel="stylesheet" href="css/textocircular.css" />
+    <link rel="stylesheet" href="css/tarjetareflectiva.css" />
 </head>
 
 <body>
@@ -64,7 +66,7 @@
     <header class="navbar" id="navbar">
         <div class="navbar__top">
             <button type="button" class="navbar__burger" aria-label="Menú" aria-controls="menu" aria-expanded="false">☰</button>
-            <a href="#inicio" class="navbar__logo">JHATS</a>
+            <a href="#inicio" class="navbar__logo" aria-label="JHATS, ir al inicio"><span class="navbar__logo-texto">JHATS</span><span class="electric-logo" data-electric-logo aria-hidden="true"></span></a>
         </div>
         <div class="aviso" role="note" aria-label="La mejor página de Gorras de Costa Rica">
             <div class="aviso__cinta" aria-hidden="true">
@@ -130,15 +132,26 @@
             </div>
         </section>
 
+        <!-- ======= FAMILIA JHATS ======= -->
+        <section class="section" id="familia" aria-labelledby="familia-titulo">
+            <div class="section__wrap">
+                <h2 class="section__title" id="familia-titulo">FAMILIA JHATS</h2>
+                <p class="familia__sub">Historias reales de quienes ya usan JHATS. Tocá una para verla completa.</p>
+                <div class="familia__carrusel" id="familia-carrusel"></div>
+            </div>
+        </section>
+
         <!-- ======= CÓMO COMPRAR ======= -->
         <section class="section section--alt" id="como-comprar">
             <div class="section__wrap">
-                <h2 class="section__title">¿Cómo comprar?</h2>
-                <div class="pasos">
-                    <div class="paso"><span class="paso__num"></span><svg class="icon"><use href="#i-cap"/></svg><h3>Elegí tu gorra</h3><p>Mirá la colección y escogé el modelo que más te guste.</p></div>
-                    <div class="paso"><span class="paso__num"></span><svg class="icon"><use href="#i-chat"/></svg><h3>Escribinos</h3><p>Mandanos el modelo por WhatsApp y confirmamos disponibilidad.</p></div>
-                    <div class="paso"><span class="paso__num"></span><svg class="icon"><use href="#i-card"/></svg><h3>Pagá</h3><p>Coordinamos el pago con vos de forma rápida y segura.</p></div>
-                    <div class="paso"><span class="paso__num"></span><svg class="icon"><use href="#i-box"/></svg><h3>Recibila</h3><p>Te la enviamos o coordinamos la entrega.</p></div>
+                <div class="como__cabecera">
+                    <h2 class="section__title"><span data-depth-text="titulo">¿Cómo comprar?</span></h2>
+                </div>
+                <div class="pasos" data-reflective-cards data-rc-shine="0.35" data-rc-glare="0.35" data-rc-metalness="0.5" data-rc-tint="#7f8a99">
+                    <div class="paso"><span class="paso__num" data-depth-text="numero">01</span><svg class="icon"><use href="#i-cap"/></svg><h3 data-blur-text="titulo">Elegí tu gorra</h3><p data-blur-text="parrafo" data-blur-inicio="250">Mirá la colección y escogé el modelo que más te guste.</p></div>
+                    <div class="paso"><span class="paso__num" data-depth-text="numero">02</span><svg class="icon"><use href="#i-chat"/></svg><h3 data-blur-text="titulo">Escribinos</h3><p data-blur-text="parrafo" data-blur-inicio="250">Mandanos el modelo por WhatsApp y confirmamos disponibilidad.</p></div>
+                    <div class="paso"><span class="paso__num" data-depth-text="numero">03</span><svg class="icon"><use href="#i-card"/></svg><h3 data-blur-text="titulo">Pagá</h3><p data-blur-text="parrafo" data-blur-inicio="250">Coordinamos el pago con vos de forma rápida y segura.</p></div>
+                    <div class="paso"><span class="paso__num" data-depth-text="numero">04</span><svg class="icon"><use href="#i-box"/></svg><h3 data-blur-text="titulo">Recibila</h3><p data-blur-text="parrafo" data-blur-inicio="250">Te la enviamos o coordinamos la entrega.</p></div>
                 </div>
             </div>
         </section>
@@ -146,7 +159,13 @@
         <!-- ======= QUIÉNES SOMOS ======= -->
         <section class="section" id="quienes-somos">
             <div class="section__wrap">
-                <h2 class="section__title">Quiénes somos</h2>
+                <div class="quienes__cabecera">
+                    <h2 class="section__title">
+                        <span class="circular-text" data-circular-text="¿QUIÉNES SOMOS? • " data-circular-label="¿Quiénes somos?" data-ct-repeat="2" data-ct-hover-tilt="8">
+                            <img class="circular-text__logo" src="assets/images/logo/LOGO_JHATS_CENTRO.webp" alt="" width="450" height="218" loading="lazy" />
+                        </span>
+                    </h2>
+                </div>
                 <p class="section__text">En JHATS creemos que una gorra es más que un accesorio: es una forma de expresar quién sos. Seleccionamos cada drop en cantidades limitadas y te acompañamos desde la elección hasta la entrega.</p>
                 <div class="section__center">
                     <button type="button" class="btn-outline" onclick="abrirModal()">Conocer más</button>
@@ -200,7 +219,10 @@
         <div class="detalle" role="dialog" aria-modal="true" aria-labelledby="detalle-nombre" onclick="event.stopPropagation()">
             <button type="button" class="modal__close" aria-label="Cerrar" onclick="cerrarDetalle()">✕</button>
             <div class="detalle__galeria">
-                <div class="detalle__principal"><img id="detalle-img" src="" alt="" /></div>
+                <div class="detalle__principal escena escena--anim" id="detalle-escena">
+                    <span class="escena__contacto" aria-hidden="true"></span>
+                    <img class="escena__gorra" id="detalle-img" src="" alt="" />
+                </div>
             </div>
             <div class="detalle__info">
                 <h3 class="detalle__nombre" id="detalle-nombre"></h3>
@@ -225,7 +247,23 @@
         </div>
     </div>
 
+    <!-- ======= VISOR FAMILIA JHATS ======= -->
+    <div class="modal__overlay" id="familiaOverlay" onclick="cerrarFamilia()">
+        <div class="familia-visor" role="dialog" aria-modal="true" aria-label="Historia de un cliente" onclick="event.stopPropagation()">
+            <button type="button" class="modal__close" aria-label="Cerrar" onclick="cerrarFamilia()">✕</button>
+            <button type="button" class="familia-visor__nav familia-visor__nav--prev" id="familia-prev" aria-label="Anterior">‹</button>
+            <img class="familia-visor__img" id="familia-visor-img" src="" alt="" />
+            <button type="button" class="familia-visor__nav familia-visor__nav--next" id="familia-next" aria-label="Siguiente">›</button>
+            <p class="familia-visor__contador" id="familia-visor-contador" aria-live="polite"></p>
+        </div>
+    </div>
+
     <script src="js/main.js"></script>
+    <script src="js/familia.js"></script>
+    <script src="js/comocomprar.js"></script>
+    <script src="js/logoelectrico.js"></script>
+    <script src="js/textocircular.js"></script>
+    <script src="js/tarjetareflectiva.js"></script>
 </body>
 
 </html>

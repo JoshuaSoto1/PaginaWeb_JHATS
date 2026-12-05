@@ -1,0 +1,44 @@
+/* =========================================================
+   TEXTO CIRCULAR — "¿Quiénes somos?" girando alrededor del logo
+   ========================================================= */
+
+/* Cabecera de la sección (el anillo reemplaza al título de texto) */
+.quienes__cabecera { display: flex; justify-content: center; margin-bottom: 36px; }
+.quienes__cabecera .section__title { margin: 0; letter-spacing: 0; line-height: 1; font-size: inherit; }
+
+/* ---- Anillo ---- */
+.circular-text {
+  --ct-size: 340px;
+  --ct-font: 23px;
+  position: relative; display: block; margin: 0 auto;
+  width: var(--ct-size); height: var(--ct-size);
+  font-size: var(--ct-font); font-weight: 800; line-height: 1;
+  letter-spacing: 0; text-transform: uppercase; text-align: center; color: #fff;
+  perspective: calc(var(--ct-size) * 2.5);
+  border-radius: 50%; cursor: grab; user-select: none; -webkit-user-select: none;
+}
+.circular-text.is-dragging { cursor: grabbing; }
+
+.circular-text__tilt, .circular-text__plane, .circular-text__ring { position: absolute; inset: 0; display: block; }
+.circular-text__tilt { transform-style: preserve-3d; }
+.circular-text__plane { transition: transform .7s cubic-bezier(.22, 1, 0.36, 1); }
+.circular-text__letter { position: absolute; inset: 0; display: inline-block; white-space: pre; }
+
+.circular-text__line {
+  position: absolute; inset: 1.3em; display: block;
+  border: 1px solid rgba(255, 255, 255, .22); border-radius: 50%;
+  pointer-events: none; transition: opacity .4s ease;
+}
+
+/* Centro: el logo no gira */
+.circular-text__center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.circular-text__logo { display: block; width: 56%; height: auto; filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .55)); }
+
+@media (max-width: 600px) {
+  .quienes__cabecera { margin-bottom: 26px; }
+  .circular-text { --ct-size: 280px; --ct-font: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circular-text__plane { transition: none; }
+}
